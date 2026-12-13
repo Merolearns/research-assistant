@@ -1,0 +1,5 @@
+# Add to the host Caddyfile, replace the hostname, then validate and reload Caddy.
+research.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:5005
+}

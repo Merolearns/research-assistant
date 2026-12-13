@@ -1,0 +1,14 @@
+services:
+  research-assistant:
+    build: ..
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5005:5007"
+    environment:
+      RESEARCH_SECRET_KEY: ${RESEARCH_SECRET_KEY:?set RESEARCH_SECRET_KEY in deploy/.env}
+      RESEARCH_DB: /data/research.db
+    volumes:
+      - research-data:/data
+
+volumes:
+  research-data:
