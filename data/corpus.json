@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Machine learning basics",
+    "url": "https://en.wikipedia.org/wiki/Machine_learning",
+    "text": "Machine learning is a field of computer science in which systems learn patterns from data instead of following hand-written rules. Arthur Samuel popularised the term machine learning in 1959 while working on a checkers program at IBM. Supervised learning trains a model on labelled examples, such as emails marked as spam or not spam. Unsupervised learning looks for structure in unlabelled data, for example by clustering customers with similar behaviour. Reinforcement learning trains an agent through rewards and penalties received while acting in an environment. Model quality depends heavily on the quality and quantity of the training data. A model that performs well on training data can still fail on new data if it has memorised noise rather than learned general patterns."
+  },
+  {
+    "title": "Neural networks and deep learning",
+    "url": "https://en.wikipedia.org/wiki/Deep_learning",
+    "text": "Artificial neural networks are models made of layers of simple units whose connection weights are adjusted during training. Frank Rosenblatt described the perceptron, an early single-layer network, in 1958. Backpropagation, popularised by Rumelhart, Hinton and Williams in 1986, made it practical to train networks with several layers. Deep learning refers to networks with many layers that learn features directly from raw data such as pixels or audio. In 2012 the AlexNet convolutional network won the ImageNet image classification challenge by a wide margin, which drew broad attention to deep learning. Deep learning models generally need large labelled datasets and substantial computing power, often on graphics processing units. Their internal reasoning is difficult to interpret, which is a risk in high-stakes settings such as medicine or lending."
+  },
+  {
+    "title": "The transformer architecture",
+    "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)",
+    "text": "The transformer is a neural network architecture introduced in 2017 in the paper Attention Is All You Need by Vaswani and colleagues at Google. Transformers rely on self-attention, a mechanism that lets every position in a sequence weigh information from every other position. Unlike recurrent networks, transformers process all tokens of a sequence in parallel, which makes training on modern hardware much faster. The original transformer was designed for machine translation with an encoder and a decoder. BERT, released by Google in 2018, uses only the encoder and is trained to predict masked words. GPT models use only the decoder and are trained to predict the next token. The cost of self-attention grows with the square of the sequence length, which limits how much text a transformer can read at once."
+  },
+  {
+    "title": "Large language models",
+    "url": "https://en.wikipedia.org/wiki/Large_language_model",
+    "text": "A large language model is a transformer-based model trained on very large text collections to predict the next token. GPT-3, described by OpenAI in 2020, had 175 billion parameters and showed that larger models could perform new tasks from a few examples in the prompt. Large language models can summarise, translate, answer questions and write code. They can also produce fluent statements that are false, a problem often called hallucination. Because their knowledge is fixed at training time, large language models do not know about events after their training data was collected. Fine-tuning and instruction tuning adapt a pretrained model to follow requests and to behave more helpfully. Evaluating large language models is difficult because benchmark results do not always reflect real-world reliability."
+  },
+  {
+    "title": "Retrieval-augmented generation",
+    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+    "text": "Retrieval-augmented generation combines a search step with a language model so that answers are grounded in retrieved documents. The term was introduced in a 2020 paper by Lewis and colleagues at Facebook AI Research. A typical pipeline splits documents into chunks, embeds each chunk as a vector, retrieves the chunks most similar to the question and passes them to the model as context. Grounding answers in retrieved text reduces hallucination and lets the system cite its sources. Retrieval also lets a system use information that is newer than the model's training data without retraining. Answer quality still depends on retrieval quality: if the right passage is not retrieved, the model cannot use it. Chunk size, embedding model choice and ranking all affect how well retrieval-augmented generation performs."
+  },
+  {
+    "title": "Data cleaning and data quality",
+    "url": "https://en.wikipedia.org/wiki/Data_cleansing",
+    "text": "Data cleaning is the process of detecting and correcting errors, inconsistencies and missing values in a dataset. Common problems include duplicate records, inconsistent formats for dates and units, typos in category labels and impossible values such as negative ages. Practitioners frequently report that preparing and cleaning data takes a large share of the time in an analytics project. Poor data quality leads to misleading analysis and to machine learning models that learn the wrong patterns. Missing values can be removed, filled with a statistic such as the median, or modelled explicitly, and each choice can bias results. Keeping a record of every cleaning step makes an analysis reproducible and easier to audit. Validation rules applied when data is collected are usually cheaper than fixing errors later."
+  },
+  {
+    "title": "Overfitting and regularization",
+    "url": "https://en.wikipedia.org/wiki/Overfitting",
+    "text": "Overfitting happens when a model fits the training data so closely that it captures noise and performs worse on new data. The usual sign of overfitting is a training error that keeps falling while validation error starts to rise. Regularization methods add a penalty for model complexity, such as the L1 and L2 penalties on weight size. Dropout, introduced by Hinton and colleagues around 2012, randomly disables units during training so a network cannot rely on any single path. Early stopping halts training when validation performance stops improving. Collecting more training data is often the most effective way to reduce overfitting. Cross-validation estimates how well a model generalises by training and testing on several different splits of the data."
+  },
+  {
+    "title": "TF-IDF and classic information retrieval",
+    "url": "https://en.wikipedia.org/wiki/Tf%E2%80%93idf",
+    "text": "TF-IDF, short for term frequency and inverse document frequency, is a weighting scheme used to judge how important a word is to a document within a collection. Term frequency counts how often a word appears in a document, while inverse document frequency lowers the weight of words that appear in many documents. Karen Sparck Jones introduced the idea of inverse document frequency in 1972. Search engines and document retrieval systems used TF-IDF for decades to rank documents against a query. TF-IDF is fast, transparent and needs no training data, which makes it a strong baseline. It does not capture meaning, so it misses documents that use synonyms instead of the exact query words. Modern systems often combine TF-IDF or the related BM25 score with learned embeddings."
+  },
+  {
+    "title": "Embeddings and vector databases",
+    "url": "https://en.wikipedia.org/wiki/Vector_database",
+    "text": "An embedding represents a word, sentence or image as a list of numbers so that similar items are close together in vector space. Word2vec, published by Mikolov and colleagues at Google in 2013, made word embeddings widely used. Sentence and document embeddings let systems search by meaning rather than by exact keywords. A vector database stores embeddings and answers nearest-neighbour queries, usually measured with cosine similarity or dot product. Exact nearest-neighbour search becomes slow for millions of vectors, so vector databases use approximate indexes. HNSW, a graph-based approximate index described by Malkov and Yashunin in 2016, is one of the most widely used methods. Approximate indexes trade a small loss in recall for large gains in query speed."
+  },
+  {
+    "title": "Recommender systems",
+    "url": "https://en.wikipedia.org/wiki/Recommender_system",
+    "text": "Recommender systems suggest items such as films, products or articles that a user is likely to want. Collaborative filtering recommends items that similar users liked, while content-based filtering recommends items similar to ones the user already liked. The Netflix Prize, run from 2006 to 2009, offered one million dollars for improving the accuracy of Netflix film rating predictions by ten percent. Matrix factorization methods became popular after performing well in the Netflix Prize. A known weakness of collaborative filtering is the cold start problem, where new users or new items have too little history to recommend well. Recommenders can also narrow what people see by repeatedly showing similar content. Many production systems now combine collaborative signals, content features and deep learning models."
+  },
+  {
+    "title": "Transfer learning",
+    "url": "https://en.wikipedia.org/wiki/Transfer_learning",
+    "text": "Transfer learning reuses a model trained on one task as the starting point for a related task. A network pretrained on a large dataset such as ImageNet can be fine-tuned for a new image task with far fewer labelled examples. With transfer learning, deep learning models do not always need large labelled datasets for every new problem. Pretrained language models such as BERT made transfer learning the standard approach in natural language processing after 2018. Transfer works best when the source and target tasks share low-level features. When the tasks are too different, transferred knowledge can hurt performance, which is called negative transfer."
+  }
+]

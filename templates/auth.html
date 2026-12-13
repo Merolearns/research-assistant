@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ "Sign up" if mode == "signup" else "Log in" }} - Research Assistant{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="auth-intro">
+    <h1>Cited answers from real sources.</h1>
+    <p>Ask a question. Research Assistant pulls from Wikipedia, arXiv and an offline reference set, ranks the sentences that answer it, and shows where sources agree and where they differ.</p>
+    <p class="muted">Try the demo account: <code>demo@example.com</code> / <code>demo1234</code></p>
+  </div>
+  <form method="post" class="card auth-card">
+    <h2>{{ "Create an account" if mode == "signup" else "Log in" }}</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Email <input type="email" name="email" autocomplete="email" required></label>
+    <label>Password
+      <input type="password" name="password" minlength="{{ 8 if mode == 'signup' else 1 }}" required
+             autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}">
+    </label>
+    <button class="btn primary">{{ "Sign up" if mode == "signup" else "Log in" }}</button>
+    {% if mode == "signup" %}
+      <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    {% else %}
+      <p class="muted">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}

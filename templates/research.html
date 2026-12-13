@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}New research - Research Assistant{% endblock %}
+{% block content %}
+<div class="page-head"><h1>New research</h1></div>
+<form method="post" class="card research-form" data-busy-text="Gathering sources...">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="q">Your question</label>
+  <textarea id="q" name="q" rows="3" minlength="5" maxlength="300" required
+            placeholder="For example: How do vector databases search embeddings?">{{ question }}</textarea>
+  <label class="check"><input type="checkbox" name="web" checked> Include live sources (Wikipedia and arXiv)</label>
+  <p class="muted small">The offline corpus is always searched. If a live source cannot be reached it is marked unavailable and the report uses the rest.</p>
+  <button class="btn primary">Run research</button>
+</form>
+<section class="card">
+  <h2>Try one of these</h2>
+  <div class="chips">
+    {% for q in examples %}<a class="chip" href="{{ url_for('research', q=q) }}">{{ q }}</a>{% endfor %}
+  </div>
+</section>
+{% endblock %}

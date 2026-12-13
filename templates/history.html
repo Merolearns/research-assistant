@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}History - Research Assistant{% endblock %}
+{% block content %}
+<div class="page-head"><h1>History</h1><a class="btn primary" href="{{ url_for('research') }}">New research</a></div>
+{% if reports %}
+<div class="card">
+  <ul class="list history">
+    {% for r in reports %}
+    <li>
+      <div>
+        <a href="{{ url_for('view_report', report_id=r.id) }}">{{ r.question }}</a>
+        <span class="muted small">{{ r.created_at }}</span>
+      </div>
+      <div class="row-actions">
+        <a class="btn small" href="{{ url_for('export_report', report_id=r.id) }}">Markdown</a>
+        <form method="post" action="{{ url_for('delete_report', report_id=r.id) }}" class="inline" data-confirm="Delete this report?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn small danger">Delete</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% else %}
+<div class="card empty"><p>No saved reports yet.</p><a class="btn primary" href="{{ url_for('research') }}">Ask your first question</a></div>
+{% endif %}
+{% endblock %}

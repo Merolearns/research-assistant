@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <a class="btn primary" href="{{ url_for('research') }}">New research</a>
+</div>
+
+<section class="stats">
+  <div class="card stat"><span class="stat-value">{{ stats.reports }}</span><span class="stat-label">Saved reports</span></div>
+  <div class="card stat"><span class="stat-value">{{ stats.sources }}</span><span class="stat-label">Sources cited</span></div>
+  <div class="card stat"><span class="stat-value">{{ stats.mix|length }}</span><span class="stat-label">Source types used</span></div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Recent reports</h2>
+    {% if recent %}
+      <ul class="list">
+        {% for r in recent %}
+          <li><a href="{{ url_for('view_report', report_id=r.id) }}">{{ r.question }}</a><span class="muted small">{{ r.created_at }}</span></li>
+        {% endfor %}
+      </ul>
+      <a class="small" href="{{ url_for('history') }}">See all reports</a>
+    {% else %}
+      <p class="muted">No reports yet.</p>
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2>Source mix</h2>
+    {{ chart }}
+  </section>
+</div>
+
+<section class="card">
+  <h2>Example questions</h2>
+  <div class="chips">
+    {% for q in examples %}
+      <a class="chip" href="{{ url_for('research', q=q) }}">{{ q }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

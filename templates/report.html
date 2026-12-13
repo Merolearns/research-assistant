@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ report.question }} - Research Assistant{% endblock %}
+{% block content %}
+<article class="report">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Research report &middot; {{ report.created_at }}</p>
+      <h1>{{ report.question }}</h1>
+      {% if report.status %}
+      <p class="status-row">
+        {% for name, state in report.status.items() %}
+          <span class="status status-{{ state|replace(' ', '-') }}">{{ type_label(name) }}: {{ state }}</span>
+        {% endfor %}
+      </p>
+      {% endif %}
+    </div>
+    <div class="row-actions">
+      <a class="btn" href="{{ url_for('export_report', report_id=report.id) }}">Export Markdown</a>
+      <form method="post" action="{{ url_for('delete_report', report_id=report.id) }}" class="inline" data-confirm="Delete this report?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn danger">Delete</button>
+      </form>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Summary</h2>
+    <p class="lead">{{ report.summary }}</p>
+  </section>
+
+  <section class="card">
+    <h2>Key findings</h2>
+    {% if report.findings %}
+      <ul class="findings">
+        {% for f in report.findings %}<li>{{ f.text }} {{ cite([f.cite]) }}</li>{% endfor %}
+      </ul>
+    {% else %}<p class="muted">No sentences matched the question.</p>{% endif %}
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Where sources agree</h2>
+      {% if report.agree %}
+        <ul class="list">
+          {% for a in report.agree %}<li>{{ cite(a.cites) }} both cover <strong>{{ a.topic }}</strong></li>{% endfor %}
+        </ul>
+      {% else %}<p class="muted">No overlapping claims detected.</p>{% endif %}
+    </section>
+    <section class="card">
+      <h2>Where sources conflict or differ</h2>
+      <p class="muted small">Heuristic: flags related sentences whose numbers or stance words differ. Read both before trusting it.</p>
+      {% if report.conflicts %}
+        <ul class="list conflicts">
+          {% for c in report.conflicts %}
+            <li>
+              <span class="tag">{{ c.kind }}</span> {{ cite(c.cites) }} on <strong>{{ c.topic }}</strong>
+              <details><summary>Compare sentences</summary>
+                <blockquote>[{{ c.cites[0] }}] {{ c.a }}</blockquote>
+                <blockquote>[{{ c.cites[1] }}] {{ c.b }}</blockquote>
+              </details>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}<p class="muted">No conflicts detected by the heuristic.</p>{% endif %}
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Sources</h2>
+    <ol class="sources">
+      {% for s in report.sources %}
+        <li id="src-{{ s.n }}">
+          <div class="source-head">
+            <span class="cite static">{{ s.n }}</span>
+            {% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}
+            <span class="type type-{{ s.type }}">{{ type_label(s.type) }}</span>
+          </div>
+          <p class="snippet">{{ s.snippet }}</p>
+        </li>
+      {% else %}
+        <li class="muted">No sources were found.</li>
+      {% endfor %}
+    </ol>
+  </section>
+</article>
+{% endblock %}
